@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>30-Day Habit Builder</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    h1 {
+      text-align: center;
+    }
+    .habit-inputs {
+      margin-bottom: 20px;
+    }
+    .habit-inputs input {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+    th, td {
+      padding: 8px;
+      text-align: center;
+    }
+    .save-btn {
+      background: #4CAF50;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>30-Day Habit Builder</h1>
+
+  <div class="habit-inputs">
+    <h3>Your Habits</h3>
+    <input id="habit1" placeholder="Waking up at 4 AM" />
+    <input id="habit2" placeholder="Meditation" />
+    <input id="habit3" placeholder="Skincare (Morning)" />
+    <input id="habit4" placeholder="Breakfast" />
+    <input id="habit5" placeholder="Lunch" />
+    <input id="habit6" placeholder="Snack" />
+    <input id="habit7" placeholder="Workout" />
+    <input id="habit8" placeholder="Dinner" />
+    <input id="habit9" placeholder="Gita" />
+    <input id="habit10" placeholder="Skincare (Night)" />
+    <input id="habit11" placeholder="Low Screen Time" />
+    <input id="habit12" placeholder="Journal" />
+    <button class="save-btn" onclick="saveHabits()">Save Habits</button class="save-btn" onclick="saveHabits()">Save Habits</button>
+  </div>
+
+  <table id="tracker-table">
+    <thead>
+      <tr>
+        <th>Day</th>
+        <th>Waking up at 4 AM</th>
+        <th>Meditation</th>
+        <th>Skincare (Morning)</th>
+        <th>Breakfast</th>
+        <th>Lunch</th>
+        <th>Snack</th>
+        <th>Workout</th>
+        <th>Dinner</th>
+        <th>Gita</th>
+        <th>Skincare (Night)</th>
+        <th>Low Screen Time</th>
+        <th>Journal</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    const tableBody = document.querySelector('#tracker-table tbody');
+
+    function renderTable() {
+      tableBody.innerHTML = '';
+      for (let i = 1; i <= 31; i++) {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${i}</td>
+          <td><input type="checkbox" data-day="${i}" data-habit="1"></td>
+          <td><input type="checkbox" data-day="${i}" data-habit="2"></td>
+          <td><input type="checkbox" data-day="${i}" data-habit="3"></td>
+          <td><input type="checkbox" data-day="${i}" data-habit="4"></td>
+          <td><input type="checkbox" data-day="${i}" data-habit="5"></td>
+          <td><input type="checkbox" data-day="${i}" data-habit="6"></td>
+          <td><input type="checkbox" data-day="${i}" data-habit="7"></td>
+          <td><input type="checkbox" data-day="${i}" data-habit="8"></td>
+          <td><input type="checkbox" data-day="${i}" data-habit="9"></td>
+          <td><input type="checkbox" data-day="${i}" data-habit="10"></td>
+          <td><input type="checkbox" data-day="${i}" data-habit="11"></td>
+          <td><input type="checkbox" data-day="${i}" data-habit="12"></td>
+        `;
+        tableBody.appendChild(row);
+      }
+    }
+
+    function saveHabits() {
+      const names = [
+        document.getElementById('habit1').value,
+        document.getElementById('habit2').value,
+        document.getElementById('habit3').value,
+        document.getElementById('habit4').value,
+        document.getElementById('habit5').value
+      ];
+      const headers = document.querySelectorAll('th');
+      names.forEach((name, i) => {
+        if (name.trim()) headers[i + 1].innerText = name;
+      });
+      localStorage.setItem('habitNames', JSON.stringify(names));
+    }
+
+    function loadHabits() {
+      const saved = JSON.parse(localStorage.getItem('habitNames') || '[]');
+      saved.forEach((name, i) => {
+        if (name) {
+          document.getElementById(`habit${i + 1}`).value = name;
+          document.querySelectorAll('th')[i + 1].innerText = name;
+        }
+      });
+    }
+
+    renderTable();
+    loadHabits();
+  </script>
+</body>
+</html>
